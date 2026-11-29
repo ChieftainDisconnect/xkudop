@@ -1,0 +1,59 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+schema: 1.3
+market: XNYS+XNAS
+scopes:
+  us_stock:
+    markets:
+    - XNAS
+    - XNYS
+    security_class: stock
+    lookup:
+      default: self
+    price_lookup:
+      limit_price_rounding:
+        order:
+        - self
+        - stock
+        by_market: {}
+      limit_price_min_tick:
+        order:
+        - self
+        - stock
+        by_market:
+          BJSE:
+          - self
+          - bse_stock
+          - stock
+    description: Exchange-listed NMS common stocks; ordinary secondary-market transactions. Marina coverage from
+      2010-01-01.
+    requires: []
+    excludes:
+    - us_etf
+  us_etf:
+    markets:
+    - XNAS
+    - XNYS
+    security_class: fund
+    lookup:
+      default: self
+    price_lookup:
+      limit_price_rounding:
+        order:
+        - self
+        - stock
+        by_market: {}
+      limit_price_min_tick:
+        order:
+        - self
+        - stock
+        by_market:
+          BJSE:
+          - self
+          - bse_stock
+          - stock
+    description: Exchange-listed ETFs that are NMS stocks; ordinary secondary-market share transactions, excluding
+      creation/redemption baskets. Marina coverage from 2010-01-01.
+    requires: []
+    excludes:
+    - us_stock
+context_keys: {}

@@ -1,0 +1,6 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+# schema 1.2 contract selectors: history Changed — schema and registry_added_records fixture.
+schema: 1.2
+market: XSGE
+records:
+- {id: legacy.12, scope: shfe_au, rule: trans_fee_per_lot, value: 10, unit: CNY, contracts: {any: [{code: {in: [au2612]}}]}, effective_from: 2020-01-01, verification: single-source, sources: [{url: fixture}]}

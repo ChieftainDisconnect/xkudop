@@ -1,0 +1,287 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/David-Marina/marina-rules/contract/v2",
+ "title": "Marina Rule Decision",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "contract_version",
+  "status",
+  "rule",
+  "trade_date",
+  "scope",
+  "result",
+  "record_id",
+  "required_context",
+  "missing_context",
+  "context_conflicts",
+  "known_gap_ids",
+  "evidence_refs",
+  "verification",
+  "ruleset_version",
+  "ruleset_hash",
+  "reason"
+ ],
+ "properties": {
+  "contract_version": {
+   "const": "2"
+  },
+  "status": {
+   "enum": [
+    "DETERMINED",
+    "MISSING_CONTEXT",
+    "OUT_OF_COVERAGE",
+    "MARKET_REQUIRED",
+    "CONFLICT",
+    "UNVERIFIED",
+    "NOT_YET_PUBLISHED",
+    "UNKNOWN_PUBLICATION",
+    "BEYOND_TRACKING"
+   ]
+  },
+  "rule": {
+   "type": "string"
+  },
+  "trade_date": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "market": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "scope": {
+   "type": "string"
+  },
+  "as_of": {
+   "type": "string",
+   "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+  },
+  "result": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "value": {},
+    "effective_from": {
+     "type": "string"
+    },
+    "effective_to": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "published_at": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "unit": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "contracts": {
+     "type": "object",
+     "description": "present only when the record covers part of the product's contracts (docs/SCHEMA.md, Contract selectors)"
+    }
+   }
+  },
+  "tracking": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "tracked_through",
+    "beyond"
+   ],
+   "description": "Per-exchange storage-scope tracking: the earliest date when all exchanges are tracked; beyond is true if any known date is exceeded, and null when otherwise not wholly tracked (docs/SCHEMA.md, Tracking registry).",
+   "properties": {
+    "tracked_through": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "beyond": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    }
+   }
+  },
+  "warnings": {
+   "type": "array",
+   "items": {
+    "enum": [
+     "CARRY_FORWARD_BEYOND_TRACKED",
+     "CARRY_FORWARD_UNTRACKED"
+    ]
+   },
+   "description": "carry-forward warnings on a DETERMINED answer for a date after tracked_through, or from an open-ended record of an untracked market"
+  },
+  "alternatives": {
+   "type": "object",
+   "additionalProperties": false,
+   "description": "what can be asked instead, on OUT_OF_COVERAGE only (empty otherwise): the rule names the scope has, names close to the one asked, the intervals the asked rule does have, scope names close to an unknown scope, or the market codes the scope is recorded on when it is not recorded on the one asked. A similar name is a different rule: read its definition before using it",
+   "properties": {
+    "scope_rules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "similar_rules": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "rule_intervals": {
+     "type": "array",
+     "items": {
+      "type": "array"
+     }
+    },
+    "similar_scopes": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "markets": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "record_id": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "record_ids": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "uniqueItems": true
+  },
+  "reason_code": {
+   "enum": [
+    "NOT_FOR_SCOPE",
+    "EXCHANGE_NOT_OPEN",
+    "MISSING_EXCHANGE"
+   ]
+  },
+  "missing_markets": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "uniqueItems": true
+  },
+  "answered_markets": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "uniqueItems": true
+  },
+  "market_values": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object"
+   }
+  },
+  "required_context": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "missing_context": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "context_conflicts": {
+   "type": "array",
+   "items": {
+    "type": "object"
+   }
+  },
+  "known_gap_ids": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "pattern": "^G-([A-Z]{2}-)?\\d{4}$"
+   }
+  },
+  "evidence_refs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string"
+     },
+     "publisher": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "kind": {
+      "enum": [
+       "official",
+       "secondary",
+       null
+      ]
+     },
+     "content_sha256": {
+      "type": [
+       "string",
+       "null"
+      ]
+     }
+    }
+   }
+  },
+  "verification": {
+   "enum": [
+    "verified",
+    "single-source",
+    "unverified",
+    null
+   ]
+  },
+  "ruleset_version": {
+   "type": "string"
+  },
+  "ruleset_hash": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "reason": {
+   "type": "string"
+  }
+ }
+}

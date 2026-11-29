@@ -1,0 +1,103 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+schema: 1.3
+market: XHKG
+scopes:
+  hk_stock:
+    markets:
+    - XHKG
+    security_class: stock
+    lookup:
+      default: self
+    price_lookup:
+      limit_price_rounding:
+        order:
+        - self
+        - stock
+        by_market: {}
+      limit_price_min_tick:
+        order:
+        - self
+        - stock
+        by_market:
+          BJSE:
+          - self
+          - bse_stock
+          - stock
+    description: SEHK ordinary shares listed on the Main Board and GEM, including H shares and red chips; Marina
+      coverage from 2010-01-01.
+    requires: []
+    excludes:
+    - hk_etf
+  hk_etf:
+    markets:
+    - XHKG
+    security_class: fund
+    lookup:
+      default: self
+    price_lookup:
+      limit_price_rounding:
+        order:
+        - self
+        - stock
+        by_market: {}
+      limit_price_min_tick:
+        order:
+        - self
+        - stock
+        by_market:
+          BJSE:
+          - self
+          - bse_stock
+          - stock
+    description: Exchange-traded funds listed on the SEHK securities market, excluding leveraged and inverse products;
+      Marina coverage from 2010-01-01.
+    requires: []
+    excludes:
+    - hk_stock
+    rule_asserts:
+      tick_size_table:
+        requires:
+        - spread_table
+        asserts:
+          spread_table:
+          - eq: part_a
+            to: '2020-06-01'
+          - eq: part_d
+            from: '2020-06-01'
+  hk_etf_part_b:
+    markets:
+    - XHKG
+    security_class: fund
+    lookup:
+      default: self
+    price_lookup:
+      limit_price_rounding:
+        order:
+        - self
+        - stock
+        by_market: {}
+      limit_price_min_tick:
+        order:
+        - self
+        - stock
+        by_market:
+          BJSE:
+          - self
+          - bse_stock
+          - stock
+    description: ETFs (as hk_etf) traded on Part B of the Second Schedule — before 2020-06-01 fixed-income and currency
+      ETFs, from 2020-06-01 fixed-income ETFs whose manager kept Part B. Spread table (tick_size_table) only; every
+      other rule is under hk_etf. Marina coverage from 2010-01-01.
+    requires:
+    - spread_table
+    excludes:
+    - hk_stock
+    asserts:
+      spread_table: part_b
+context_keys:
+  spread_table:
+    type: enum
+    values:
+    - part_a
+    - part_b
+    - part_d

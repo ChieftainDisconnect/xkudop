@@ -1,0 +1,11 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+schema: 1.1
+market: XSHG+XSHE
+scopes:
+  stock:
+    description: instrument family
+    requires: []
+  main_board:
+    description: Main board
+    requires: [board]
+    asserts: {board: main_board}
